@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alekhya Ryali — DevSecOps &amp; Application Security</title>
+<style>
+:root{--ink:#101828;--mute:#475467;--paper:#f6f8fb;--panel:#ffffff;--line:#d5dce6;--blue:#2457d6;--teal:#0e8f8a;--violet:#6d4bd8;--amber:#c26a06;--pass:#127a54;--passbg:#dff3ea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eef2f8;--mute:#a9b4c6;--paper:#0e1522;--panel:#151e2e;--line:#2a364b;--blue:#7ba2ff;--teal:#4fd1c5;--violet:#a58bff;--amber:#f5a85a;--pass:#5fd3a2;--passbg:#12352a}}
+:root[data-theme="dark"]{--ink:#eef2f8;--mute:#a9b4c6;--paper:#0e1522;--panel:#151e2e;--line:#2a364b;--blue:#7ba2ff;--teal:#4fd1c5;--violet:#a58bff;--amber:#f5a85a;--pass:#5fd3a2;--passbg:#12352a}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+a{color:var(--blue)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:Charter,"Iowan Old Style",Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0}
+nav{display:flex;gap:22px;justify-content:space-between;align-items:center;padding:20px 0;font-size:15px}
+nav .name{font-family:Charter,Georgia,serif;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+nav div{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none}
+nav a:hover{color:var(--ink)}
+.hero{padding:56px 0 48px}
+.hero h1{font-size:clamp(34px,6vw,60px);max-width:16ch}
+.hero p{max-width:60ch;color:var(--mute);font-size:19px;margin:22px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.pipe{list-style:none;margin:48px 0 0;padding:0;display:flex;gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.pipe li{flex:1 0 120px;padding:14px 16px;border-right:1px solid var(--line);font-size:14px;color:var(--mute);animation:pass .5s ease forwards;animation-delay:calc(var(--i)*.45s + .4s)}
+.pipe li:last-child{border-right:0}
+.pipe b{display:block;color:var(--ink);font-size:15px}
+.pipe i{font-style:normal;font-size:12px}
+@keyframes pass{to{background:var(--passbg);color:var(--pass)}}
+.pipe li::after{content:"";}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:30px;margin-bottom:28px}
+.row{display:grid;grid-template-columns:200px 1fr;gap:8px 32px;padding:20px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0;padding-top:0}
+.row h3{font-size:19px}
+.row small{display:block;color:var(--mute);font-size:14px;margin-top:4px;font-family:system-ui,sans-serif;font-weight:400}
+.row p{margin:0;max-width:68ch}
+ul.pts{margin:0;padding-left:20px;max-width:68ch}
+ul.pts li{margin:0 0 8px}
+dl{margin:0;display:grid;grid-template-columns:200px 1fr;gap:14px 32px}
+dt{font-weight:600}
+dd{margin:0;color:var(--mute)}
+.contact p{max-width:56ch;color:var(--mute);margin:0 0 22px}
+footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:700px){.row,dl{grid-template-columns:1fr}.hero{padding-top:32px}}
+@media (prefers-reduced-motion:reduce){.pipe li{animation:none;background:var(--passbg);color:var(--pass)}html{scroll-behavior:auto}}
+
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-60px -12vw auto;height:460px;z-index:-1;background:radial-gradient(40% 60% at 20% 30%,color-mix(in srgb,var(--blue) 24%,transparent),transparent),radial-gradient(35% 55% at 82% 20%,color-mix(in srgb,var(--teal) 22%,transparent),transparent),radial-gradient(30% 50% at 55% 85%,color-mix(in srgb,var(--violet) 18%,transparent),transparent);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(36px,14px,0) scale(1.07)}}
+.btn{transition:transform .15s,box-shadow .15s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px var(--blue)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 24px}
+.filters button{font:inherit;font-size:14px;padding:7px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.filters button:hover{border-color:var(--blue)}
+.filters button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.filters button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:22px;transition:transform .25s,box-shadow .25s,opacity .6s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px -16px var(--c)}
+.card .cat{font-size:13px;font-weight:600;color:var(--c)}
+.card h3{font-size:20px;margin:6px 0 10px}
+.card p{margin:0 0 8px;color:var(--mute);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{font-size:12.5px;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 32%,transparent)}
+.js .card{opacity:0;transform:translateY(18px)}
+.js .card.in{opacity:1;transform:none}
+.js .card.in:hover{transform:translateY(-4px)}
+.card.hide{display:none}
+.b{--c:var(--blue)}.t{--c:var(--teal)}.v{--c:var(--violet)}.a{--c:var(--amber)}
+@media (max-width:700px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none}.js .card{opacity:1;transform:none}.card,.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="name" href="#top">Alekhya Ryali</a>
+  <div><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <h1>I build and secure the pipelines developers ship through.</h1>
+  <p>DevSecOps-focused software developer in Ontario with 4+ years of experience automating and securing enterprise applications: CI/CD, Terraform, AWS, secure APIs, and vulnerability management.</p>
+  <div class="btns">
+    <a class="btn primary" href="mailto:alluryali@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/ryali-alekhya-59bbab229/" rel="noopener">View LinkedIn</a>
+  </div>
+  <ol class="pipe" aria-label="Secure delivery pipeline">
+    <li style="--i:0"><b>1 Commit</b><i>Git, branching</i></li>
+    <li style="--i:1"><b>2 SAST</b><i>Code scanning</i></li>
+    <li style="--i:2"><b>3 SCA</b><i>Dependencies</i></li>
+    <li style="--i:3"><b>4 Build</b><i>Docker, CI/CD</i></li>
+    <li style="--i:4"><b>5 DAST</b><i>Running app</i></li>
+    <li style="--i:5"><b>6 Deploy</b><i>Terraform, AWS</i></li>
+  </ol>
+</header>
+</div>
+
+<section id="about"><div class="wrap">
+  <h2>What I do</h2>
+  <div class="row"><h3>Automate delivery</h3><p>I build CI/CD pipelines with GitHub Actions, Azure DevOps, and GitLab CI/CD, and provision AWS environments with Terraform so deployments are repeatable and need less manual effort.</p></div>
+  <div class="row"><h3>Build security in</h3><p>I apply SAST, DAST, and SCA across the SDLC, triage findings, and work with developers to fix them through a vulnerability management process.</p></div>
+  <div class="row"><h3>Support developers</h3><p>I troubleshoot incidents and pipeline failures, track them in ServiceNow, find root causes, and document fixes so teams can keep shipping.</p></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="row"><div><h3>Security Systems Developer</h3><small>MPAC, Pickering ON<br>Sep 2023 – Feb 2026</small></div>
+    <ul class="pts">
+      <li>Built and maintained CI/CD pipelines with Terraform-provisioned AWS environments for containerized applications.</li>
+      <li>Worked with GitHub Enterprise and applied branching strategies and code reviews to support controlled releases.</li>
+      <li>Designed secure REST APIs with authentication, validation, and error handling, including SHA-256 and Base64 authentication-key generation.</li>
+      <li>Automated enterprise data collection with Python and AWS Lambda, contributing to a 75%+ reduction in manual operational effort.</li>
+      <li>Delivered 3 modules of a React.js and Node.js enterprise application, backed by an hourly automated data pipeline.</li>
+    </ul></div>
+  <div class="row"><div><h3>Junior Systems Developer</h3><small>MPAC, Pickering ON<br>Jan 2023 – Aug 2023</small></div>
+    <p>Built enterprise application features with Angular, React.js, and REST APIs; handled testing, debugging, and release support in an Agile/Scrum team.</p></div>
+  <div class="row"><div><h3>Software Developer Intern</h3><small>Next Click Hyd, Hyderabad<br>May 2019 – Apr 2021</small></div>
+    <p>Developed web components and REST APIs with Java, Python, Django, Flask, and SQL.</p></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All 9</button><button type="button" data-f="security" aria-pressed="false">Security</button><button type="button" data-f="automation" aria-pressed="false">Automation</button><button type="button" data-f="cloud" aria-pressed="false">Cloud</button><button type="button" data-f="development" aria-pressed="false">Development</button></div>
+  <div class="grid">
+<article class="card b" data-c="security"><span class="cat">Security dashboard</span><h3>Vulnerability Tracker &amp; SBOM Dashboard</h3><p>React and Node.js web application that centralizes and visualizes software vulnerabilities and SBOM data across MPAC projects. It pulls data from APIs, processes vulnerability and dependency information, and gives teams visibility into security issues and remediation.</p><ul class="chips"><li>React</li><li>Node.js</li><li>JavaScript</li><li>Python</li><li>REST APIs</li><li>GitLab</li><li>SBOM</li><li>JSON</li><li>AWS</li></ul></article>
+<article class="card t" data-c="automation"><span class="cat">Automation</span><h3>SBOM &amp; Dependency Automation</h3><p>Automated extracting, generating, processing, and publishing SBOM and dependency data from GitLab and security tools, cutting manual security-data processing and making vulnerabilities and dependencies easier to track.</p><ul class="chips"><li>Python</li><li>JavaScript</li><li>GitLab APIs</li><li>REST APIs</li><li>JSON</li><li>CSV</li><li>SBOM</li><li>CI/CD</li></ul></article>
+<article class="card b" data-c="security"><span class="cat">Security reporting</span><h3>Power BI Security Reporting: Avanan</h3><p>Power BI dashboards built on Avanan API data, showing email-security metrics (graymail, spam, phishing, malware) along with security KPIs and trends.</p><p>Found that the automation retrieved only the first page of API results, fixed the pagination logic, and validated the totals.</p><ul class="chips"><li>Power BI</li><li>Avanan API</li><li>Python</li><li>JavaScript</li><li>REST APIs</li><li>JSON</li><li>Postman</li></ul></article>
+<article class="card t" data-c="automation"><span class="cat">Automation</span><h3>GitLab to Jira Vulnerability Automation</h3><p>Automated the vulnerability-management workflow between GitLab and Jira: identify vulnerabilities in GitLab, then create and manage matching Jira tickets to reduce manual tracking and improve remediation.</p><ul class="chips"><li>GitLab API</li><li>Jira API</li><li>Python</li><li>JavaScript</li><li>REST APIs</li><li>JSON</li></ul></article>
+<article class="card v" data-c="cloud"><span class="cat">Cloud automation</span><h3>AWS Lambda Security Data Automation</h3><p>AWS Lambda automation for security data processing, including a workflow that retrieves SentinelOne and macOS agent data, processes it, and makes it available for monitoring and reporting.</p><p>Used S3, EventBridge scheduling, and CloudWatch in the workflow.</p><ul class="chips"><li>Python</li><li>AWS Lambda</li><li>S3</li><li>EventBridge</li><li>CloudWatch</li><li>REST APIs</li><li>JSON</li></ul></article>
+<article class="card t" data-c="automation"><span class="cat">Integration</span><h3>Security Platform API Integrations</h3><p>Integrated Avanan, Netskope, and SentinelOne through REST APIs and normalized their data into a consistent format for centralized monitoring, reporting, and analysis.</p><ul class="chips"><li>REST APIs</li><li>Python</li><li>JavaScript</li><li>JSON</li><li>Postman</li><li>Avanan</li><li>Netskope</li><li>SentinelOne</li></ul></article>
+<article class="card v" data-c="cloud"><span class="cat">Cloud observability</span><h3>OpenObserve Security Data Ingestion</h3><p>AWS Lambda workflow that processes security and endpoint data and sends it to OpenObserve over OTLP HTTP for centralized observability and analysis.</p><ul class="chips"><li>Python</li><li>AWS Lambda</li><li>S3</li><li>OpenObserve</li><li>OTLP HTTP</li><li>JSON</li></ul></article>
+<article class="card a" data-c="development"><span class="cat">Application development</span><h3>OnSight Field Inspection Application</h3><p>Worked on MPAC’s internal field inspection application used by property inspectors. Built and enhanced React interfaces for capturing, previewing, and uploading property images, including support for low or no connectivity, and worked with backend APIs.</p><ul class="chips"><li>React</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>REST APIs</li><li>Postman</li><li>Electron</li><li>Chromium</li></ul></article>
+<article class="card t" data-c="automation security"><span class="cat">Automation</span><h3>Security KPI &amp; Vulnerability Reporting Automation</h3><p>Automated security reporting by collecting data from GitLab, APIs, CSV, and JSON sources, normalizing it, and feeding dashboards and reports. This reduced repetitive manual work and gave technical teams and leadership consistent security metrics.</p><ul class="chips"><li>Python</li><li>JavaScript</li><li>Power BI</li><li>REST APIs</li><li>JSON</li><li>CSV</li><li>GitLab</li></ul></article>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <dl>
+    <dt>DevSecOps &amp; CI/CD</dt><dd>GitHub Actions, Azure DevOps, GitLab CI/CD, GitHub Enterprise, Git, branching strategies</dd>
+    <dt>Application security</dt><dd>SAST, DAST, SCA, vulnerability management, secrets handling, secure coding, API security</dd>
+    <dt>Infrastructure &amp; cloud</dt><dd>Terraform, AWS (Lambda, S3), Docker</dd>
+    <dt>Platform support</dt><dd>ServiceNow, Jira, incident troubleshooting, root-cause analysis, documentation</dd>
+    <dt>Scripting</dt><dd>PowerShell, Python, Bash</dd>
+    <dt>Development</dt><dd>JavaScript, TypeScript, Node.js, React.js, REST APIs, SQL, PostgreSQL</dd>
+  </dl>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Education</h2>
+  <div class="row"><div><h3>Master of Applied Computing</h3><small>2022 – 2023</small></div><p>University of Windsor, Ontario</p></div>
+  <div class="row"><div><h3>B.Tech, Computer Science</h3><small>2017 – 2021</small></div><p>Cybersecurity &amp; Networking, VelTech Institute of Science and Technology, India</p></div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Let’s talk</h2>
+  <p>I’m open to DevSecOps, application security, and cloud automation roles. Email is the quickest way to reach me.</p>
+  <div class="btns">
+    <a class="btn primary" href="mailto:alluryali@gmail.com">alluryali@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/ryali-alekhya-59bbab229/" rel="noopener">LinkedIn</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Alekhya Ryali</div></footer>
+<script>
+const cs=[...document.querySelectorAll('.card')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+cs.forEach(c=>io.observe(c));
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+cs.forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&!c.dataset.c.split(' ').includes(b.dataset.f)));}));
+</script>
+</body>
+</html>
